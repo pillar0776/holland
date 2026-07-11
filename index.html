@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>霍兰德职业兴趣测评 · 职业生涯规划</title>
+<style>
+  :root{
+    --blue-900:#0b2e6b;
+    --blue-800:#0e3a8c;
+    --blue-700:#1547b0;
+    --blue-600:#1a56db;
+    --blue-500:#2f6fe0;
+    --blue-400:#5b8def;
+    --blue-100:#e6efff;
+    --blue-50:#f3f8ff;
+    --ink:#1f2a44;
+    --ink-soft:#5a6b88;
+    --line:#d8e4f7;
+    --gold:#f5a623;
+    --bg:#eef4fc;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(20,60,140,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:linear-gradient(160deg,#e8f1ff 0%,#dfeaff 40%,#eef4fc 100%);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue-600),var(--blue-400));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:var(--shadow)}
+  .topbar h1{font-size:18px;color:var(--blue-800);letter-spacing:.5px}
+  .topbar .sub{font-size:12px;color:var(--ink-soft);font-weight:400}
+
+  .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+  .pad{padding:30px 32px}
+
+  /* cover */
+  .cover{background:linear-gradient(135deg,var(--blue-800),var(--blue-500));color:#fff;position:relative;overflow:hidden}
+  .cover::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .cover::before{content:"";position:absolute;right:40px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .cover .pad{position:relative;z-index:2;padding:48px 40px}
+  .cover .tag{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:30px;font-size:13px;letter-spacing:2px;margin-bottom:18px}
+  .cover h2{font-size:30px;line-height:1.35;margin-bottom:14px;font-weight:800}
+  .cover p{font-size:15px;color:#e8f0ff;max-width:600px;opacity:.95}
+  .cover .meta{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+  .cover .meta div{font-size:13px;color:#dce8ff}
+  .cover .meta b{display:block;font-size:22px;color:#fff;font-weight:700;margin-top:2px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-size:15px;font-weight:600;border-radius:12px;padding:13px 30px;transition:.18s;font-family:inherit}
+  .btn-primary{background:linear-gradient(135deg,var(--blue-600),var(--blue-400));color:#fff;box-shadow:0 8px 20px rgba(26,86,219,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(26,86,219,.45)}
+  .btn-ghost{background:#fff;color:var(--blue-700);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--blue-50)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+  .sectitle{display:flex;align-items:center;gap:10px;margin:6px 0 18px}
+  .sectitle .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--blue-600),var(--blue-400))}
+  .sectitle h3{font-size:20px;color:var(--blue-800)}
+
+  .types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .type-pill{background:var(--blue-50);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .type-pill .code{font-size:22px;font-weight:800;color:var(--blue-700)}
+  .type-pill .name{font-size:15px;font-weight:700;color:var(--ink);margin:2px 0 6px}
+  .type-pill .desc{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+
+  /* progress */
+  .progress-wrap{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 18px}
+  .progress-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .progress-track{flex:1;height:8px;background:var(--blue-100);border-radius:6px;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue-600),var(--blue-400));border-radius:6px;transition:width .25s}
+  .progress-text{font-size:13px;color:var(--ink-soft);min-width:64px;text-align:right}
+
+  .q-block{padding:22px 0;border-bottom:1px solid #eef3fb}
+  .q-block:last-child{border-bottom:none}
+  .q-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+  .q-num{background:var(--blue-600);color:#fff;min-width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .q-text{font-size:16px;font-weight:600;color:var(--ink);padding-top:2px}
+  .q-tags{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .q-cat{font-size:11px;color:var(--blue-700);background:var(--blue-50);border:1px solid var(--line);padding:2px 10px;border-radius:20px}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scale label{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:10px 4px;border-radius:11px;border:1px solid var(--line);background:#fff;transition:.15s;font-size:13px;color:var(--ink-soft);text-align:center}
+  .scale label:hover{border-color:var(--blue-400);background:var(--blue-50)}
+  .scale input{display:none}
+  .scale label .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);transition:.15s}
+  .scale input:checked + label{border-color:var(--blue-600);background:var(--blue-600);color:#fff;box-shadow:0 6px 14px rgba(26,86,219,.3)}
+  .scale input:checked + label .dot{background:#fff;border-color:#fff}
+  .scale label small{font-size:11px;opacity:.8}
+
+  .warn{background:#fff7e8;border:1px solid #f3d99a;color:#8a5a00;padding:12px 16px;border-radius:12px;font-size:14px;margin:18px 0;display:none}
+  .warn.show{display:block}
+
+  /* results */
+  .res-head{background:linear-gradient(135deg,var(--blue-800),var(--blue-500));color:#fff;border-radius:18px;padding:34px 32px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .res-head::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .res-head .label{font-size:13px;letter-spacing:2px;opacity:.85}
+  .code-row{display:flex;gap:14px;margin-top:16px;position:relative;z-index:2}
+  .code-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .code-box .c{font-size:40px;font-weight:800;line-height:1}
+  .code-box .n{font-size:13px;margin-top:6px;opacity:.9}
+  .code-box.main{background:#fff;color:var(--blue-700);border:none;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+  .res-head .summary{margin-top:18px;font-size:14.5px;color:#eaf1ff;position:relative;z-index:2;max-width:640px}
+
+  .bars{margin-top:6px}
+  .bar-row{display:flex;align-items:center;gap:14px;margin:12px 0}
+  .bar-row .bl{width:96px;font-size:14px;color:var(--ink)}
+  .bar-row .bl b{color:var(--blue-700)}
+  .bar-track{flex:1;height:16px;background:var(--blue-50);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blue-600),var(--blue-400));width:0;transition:width .8s ease}
+  .bar-row .bv{width:42px;text-align:right;font-size:13px;color:var(--ink-soft);font-weight:600}
+
+  .type-card{display:flex;gap:16px;background:var(--blue-50);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
+  .type-card .tc{font-size:30px;font-weight:800;color:var(--blue-700);min-width:42px}
+  .type-card .body h4{font-size:16px;color:var(--ink);margin-bottom:4px}
+  .type-card .body .pct{font-size:12px;color:var(--blue-600);font-weight:700;margin-bottom:6px}
+  .type-card .body p{font-size:13.5px;color:var(--ink-soft)}
+
+  .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .job-col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .job-col h4{font-size:15px;color:var(--blue-800);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .job-col .ico{width:26px;height:26px;border-radius:8px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;font-size:14px}
+  .job-col .mkt{font-size:11.5px;color:var(--ink-soft);line-height:1.55;margin-bottom:12px;border-left:3px solid var(--blue-100);padding-left:8px}
+  .job-col ul{list-style:none}
+  .job-col li{font-size:13px;color:var(--ink);padding:7px 0;border-bottom:1px dashed #eaf0fa;display:flex;gap:7px}
+  .job-col li:last-child{border-bottom:none}
+  .job-col li::before{content:"▸";color:var(--blue-500);font-size:12px;margin-top:2px}
+  .job-col li b{color:var(--blue-700)}
+
+  .guide-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:12px 0;box-shadow:var(--shadow)}
+  .guide-card h4{font-size:15.5px;color:var(--blue-800);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .guide-card p,.guide-card li{font-size:13.5px;color:var(--ink-soft);line-height:1.75}
+  .guide-card ul{margin:6px 0 0 4px;list-style:none}
+  .guide-card ul li{padding:4px 0 4px 18px;position:relative}
+  .guide-card ul li::before{content:"●";color:var(--blue-400);font-size:9px;position:absolute;left:0;top:8px}
+  .hl{background:linear-gradient(transparent 62%,#cfe2ff 62%);font-weight:600;color:var(--ink)}
+
+  .footer{text-align:center;color:var(--ink-soft);font-size:12px;margin-top:36px;line-height:1.8}
+  .hidden{display:none!important}
+  .disclaimer{background:var(--blue-50);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:12.5px;color:var(--ink-soft);margin-top:18px;line-height:1.7}
+
+  @media(max-width:680px){
+    .types-grid,.jobs{grid-template-columns:1fr}
+    .scale{grid-template-columns:repeat(5,1fr);gap:5px}
+    .scale label{font-size:11px;padding:8px 2px}
+    .code-box{width:74px;height:74px}
+    .code-box .c{font-size:30px}
+    .pad{padding:24px 20px}
+    .cover .pad{padding:36px 24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">职</div>
+    <div>
+      <h1>霍兰德职业兴趣测评</h1>
+      <div class="sub">职业生涯规划 · 员工职业兴趣诊断工具</div>
+    </div>
+  </div>
+
+  <!-- COVER -->
+  <section id="cover" class="card">
+    <div class="cover">
+      <div class="pad">
+        <span class="tag">RIASEC 模型 · 专业版</span>
+        <h2>看清你的职业兴趣<br>找到更适合你的赛道</h2>
+        <p>本测评基于霍兰德（John Holland）职业兴趣理论，将人的职业兴趣分为现实型、研究型、艺术型、社会型、企业型、常规型六大类型。完成作答后，你将获得专属的霍兰德代码、详细分析报告，以及面向央国企、高科技企业、互联网企业的岗位推荐与专业发展建议。</p>
+        <div class="meta">
+          <div>题量<b>48 题</b></div>
+          <div>耗时<b>约 8 分钟</b></div>
+          <div>维度<b>6 大类型</b></div>
+          <div>输出<b>代码+报告+岗位</b></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="startTest()">开始测评 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pad">
+      <div class="sectitle"><span class="bar"></span><h3>六大兴趣类型一览</h3></div>
+      <div class="types-grid">
+        <div class="type-pill"><div class="code">R</div><div class="name">现实型</div><div class="desc">喜欢动手操作、工具设备、具体事务，务实稳健。</div></div>
+        <div class="type-pill"><div class="code">I</div><div class="name">研究型</div><div class="desc">喜欢观察分析、探索规律、解决智力问题，理性好奇。</div></div>
+        <div class="type-pill"><div class="code">A</div><div class="name">艺术型</div><div class="desc">喜欢自由表达、想象创造、追求美与新意，感性开放。</div></div>
+        <div class="type-pill"><div class="code">S</div><div class="name">社会型</div><div class="desc">喜欢与人协作、帮助教导他人，友善有同理心。</div></div>
+        <div class="type-pill"><div class="code">E</div><div class="name">企业型</div><div class="desc">喜欢领导影响、达成目标、把握机会，进取果敢。</div></div>
+        <div class="type-pill"><div class="code">C</div><div class="name">常规型</div><div class="desc">喜欢有序精确、按规则办事、处理数据与流程，严谨可靠。</div></div>
+      </div>
+      <div class="disclaimer">
+        作答说明：请根据"平时真实的自己"而非"理想中的自己"作答。每题从"非常不符合"到"非常符合"五档中选择最符合的一项。所有题目均为单选，无标准答案。本测评结果仅作职业探索参考，不构成录用或决策依据。
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section id="test" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-inner">
+        <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+        <div class="progress-text" id="ptext">0 / 48</div>
+      </div>
+    </div>
+    <div class="pad">
+      <div id="qlist"></div>
+      <div class="warn" id="warn">还有题目没作答，请完成所有题目后再查看结果。</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calcResult()">查看我的结果 →</button>
+        <button class="btn btn-ghost" onclick="backToCover()">返回首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="card hidden">
+    <div class="pad">
+      <div class="res-head">
+        <div class="label">你的霍兰德职业兴趣代码</div>
+        <div class="code-row" id="codeRow"></div>
+        <div class="summary" id="resSummary"></div>
+      </div>
+
+      <div style="height:26px"></div>
+      <div class="sectitle"><span class="bar"></span><h3>六型得分概览</h3></div>
+      <div class="bars" id="barsBox"></div>
+
+      <div style="height:22px"></div>
+      <div class="sectitle"><span class="bar"></span><h3>你的主导类型详细分析</h3></div>
+      <div id="typeCards"></div>
+
+      <div style="height:22px"></div>
+      <div class="sectitle"><span class="bar"></span><h3>岗位推荐 · 按企业类型</h3></div>
+      <div class="jobs" id="jobsBox"></div>
+
+      <div style="height:22px"></div>
+      <div class="sectitle"><span class="bar"></span><h3>专业发展指导</h3></div>
+      <div id="guideBox"></div>
+
+      <div class="disclaimer" id="resDisclaimer"></div>
+
+      <div class="btn-row" style="margin-top:24px">
+        <button class="btn btn-primary" onclick="backToCover()">重新测评</button>
+        <button class="btn btn-ghost" onclick="window.print()">打印 / 保存为 PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    霍兰德职业兴趣测评（RIASEC）· 职业生涯规划专用版<br>
+    结果依据霍兰德职业兴趣理论生成，岗位推荐结合 2026 年企业招聘趋势整理，仅供参考。
+  </div>
+</div>
+
+<script>
+/* ---------- 题目数据：6型 × 8题 = 48题 ---------- */
+const TYPE_INFO = {
+  R:{name:"现实型",full:"Realistic",adj:"务实",desc:"喜欢运用体力与工具，从事具体、可操作的工作。动手能力强，偏好与技术、机械、自然打交道，做事踏实、稳健。典型特征：务实、动手导向、不喜欢过多的人际周旋与抽象思辨。"},
+  I:{name:"研究型",full:"Investigative",adj:"理性",desc:"喜欢观察、思考、分析与探索。对知识、真理、规律有天然的好奇心，擅长逻辑推演与问题解决。典型特征：理性、好奇、独立，偏好智力挑战而非人际说服。"},
+  A:{name:"艺术型",full:"Artistic",adj:"感性",desc:"喜欢自由表达、想象与创造。对美感、新颖、自我表达敏感，反感刻板的条条框框。典型特征：感性、开放、求变，重视自主与个性。"},
+  S:{name:"社会型",full:"Social",adj:"亲和",desc:"喜欢与人合作、帮助与教导他人。对人敏感、有同理心，重视社会关系与公共利益。典型特征：友善、合作、助人，享受人际互动。"},
+  E:{name:"企业型",full:"Enterprising",adj:"进取",desc:"喜欢领导、影响与达成目标。对机会、资源、结果敏感，敢于承担风险与责任。典型特征：主动、果敢、目标导向，擅长说服与组织。"},
+  C:{name:"常规型",full:"Conventional",adj:"严谨",desc:"喜欢有序、精确、按规则办事。做事严谨、细致、有条理，重视稳定与可靠。典型特征：严谨、可靠、守规，偏好清晰结构与确定性。"}
+};
+const ORDER = ["R","I","A","S","E","C"];
+
+const QUESTIONS = [
+  // R 现实型
+  {t:"R",q:"我喜欢修理电器、机械、家具等物件"},
+  {t:"R",q:"我擅长使用各种工具、仪器或设备"},
+  {t:"R",q:"我喜欢动手做实验、组装或搭建东西"},
+  {t:"R",q:"我愿意从事需要体力或户外操作的工作"},
+  {t:"R",q:"我对机械、汽车、电子设备的工作原理感兴趣"},
+  {t:"R",q:"我喜欢园艺、烹饪或其他需要动手的活动"},
+  {t:"R",q:"我愿意在工厂、工地、实验室做实际操作"},
+  {t:"R",q:"我能按说明书把物品顺利组装或搭建起来"},
+  // I 研究型
+  {t:"I",q:"我喜欢思考抽象的问题和理论"},
+  {t:"I",q:"我对科学实验和研究探索感兴趣"},
+  {t:"I",q:"我喜欢分析数据、寻找背后的规律"},
+  {t:"I",q:"我享受解决复杂的逻辑或技术难题"},
+  {t:"I",q:"我对新知识和新技术充满好奇"},
+  {t:"I",q:"我善于发现错误并追查原因"},
+  {t:"I",q:"我喜欢阅读科普或专业文献"},
+  {t:"I",q:"我愿意从事需要长期深入钻研的工作"},
+  // A 艺术型
+  {t:"A",q:"我喜欢用文字、音乐或绘画表达自己"},
+  {t:"A",q:"我有较强的想象力和创造力"},
+  {t:"A",q:"我喜欢不拘一格、自由的工作方式"},
+  {t:"A",q:"我对美感和设计比较敏感"},
+  {t:"A",q:"我愿意尝试新颖、独特的想法"},
+  {t:"A",q:"我喜欢写作、表演或艺术创作"},
+  {t:"A",q:"我对文化、艺术类的活动感兴趣"},
+  {t:"A",q:"我讨厌刻板重复、缺乏变化的工作"},
+  // S 社会型
+  {t:"S",q:"我喜欢帮助他人解决困难"},
+  {t:"S",q:"我擅长与人沟通、建立关系"},
+  {t:"S",q:"我愿意从事教育、培训或咨询类工作"},
+  {t:"S",q:"我对他人的感受和需要比较敏感"},
+  {t:"S",q:"我喜欢在团队中协调与合作"},
+  {t:"S",q:"我享受教导或指导他人"},
+  {t:"S",q:"我对社会服务、公益类事务感兴趣"},
+  {t:"S",q:"我善于倾听并给予他人支持"},
+  // E 企业型
+  {t:"E",q:"我喜欢领导团队或组织活动"},
+  {t:"E",q:"我善于说服和影响他人"},
+  {t:"E",q:"我享受有挑战性和竞争性的工作"},
+  {t:"E",q:"我对商业机会和盈利模式敏感"},
+  {t:"E",q:"我愿意承担风险和责任以达成目标"},
+  {t:"E",q:"我喜欢制定计划并推动执行"},
+  {t:"E",q:"我擅长谈判、销售或资源整合"},
+  {t:"E",q:"我向往成为管理者或创业者"},
+  // C 常规型
+  {t:"C",q:"我喜欢按流程和规则做事"},
+  {t:"C",q:"我擅长处理数据和细致的记录"},
+  {t:"C",q:"我做事有条理、注重细节"},
+  {t:"C",q:"我喜欢清晰明确的工作要求"},
+  {t:"C",q:"我善于使用办公软件和表格工具"},
+  {t:"C",q:"我能耐心完成重复但需精确的工作"},
+  {t:"C",q:"我对数字和账目比较敏感"},
+  {t:"C",q:"我偏好稳定、有序的工作环境"}
+];
+
+/* ---------- 岗位推荐数据（基于2026招聘趋势） ---------- */
+const JOBS = {
+  R:{
+    soe:["电气工程运维工程师（国家电网/南方电网）","新能源运维师（国家电投/华能）","智能设备运维员（中国移动/中国电信）","储能项目工程师","高端制造设备研发（中国中车/航空工业）"],
+    tech:["半导体芯片测试员","低空经济运营师 / 无人机飞手","智能制造工程师","车联网工程师","新能源电池工艺工程师"],
+    net:["数据中心运维工程师","硬件测试工程师","音视频算法工程师（工程落地）","IoT 设备运维","智能硬件测试"]
+  },
+  I:{
+    soe:["研发工程师（航天科技/航天科工）","光学/束流动力学研发","网络安全工程师（国有大行/运营商）","数据治理分析师","碳核算与节能研发"],
+    tech:["AI 科学家 / 算法研究员","大模型算法工程师","芯片设计工程师（IC）","机器人算法工程师","高性能计算工程师"],
+    net:["大模型算法工程师","数据科学家","搜索 / 推荐算法工程师","AI Infra 工程师","云计算架构师"]
+  },
+  A:{
+    soe:["品牌 / 宣传策划（各大集团）","企业文化与融媒体运营","展厅与视觉设计","科普内容创作","活动创意策划"],
+    tech:["AIGC 内容创作 / 漫剧剪辑师","UI / 交互设计师","产品体验设计师","智能座舱视觉设计","游戏 / 动漫美术"],
+    net:["内容创意策划","UI / UX 设计师","视觉设计","AIGC 漫剧剪辑师","用户增长创意"]
+  },
+  S:{
+    soe:["培训 / 人才发展专员","工会 / 党群 / 企业文化岗","客户服务与公共事务","职业健康管理","员工关怀与 EAP"],
+    tech:["技术布道师 / 开发者关系","AI 产品培训师","用户成功经理","技术文档工程师","客户解决方案顾问"],
+    net:["AI 产品经理（用户侧）","用户研究员","社区 / 内容运营","客户成功经理","知识付费 / 教育运营"]
+  },
+  E:{
+    soe:["新能源 / 基建项目经理","市场拓展与商务岗","金融科技（经营方向）","子公司经营管理","产业投资经理"],
+    tech:["商业化产品经理","AI 解决方案架构师 / 销售","业务拓展（BD）","创业公司合伙人","行业销售总监"],
+    net:["电商运营总监 / 商业化负责人","跨境业务负责人","SaaS 销售与解决方案总监","增长负责人","业务负责人"]
+  },
+  C:{
+    soe:["财务 / 会计（央企财务公司）","风控合规（国有大行）","数据治理专员","审计 / 内审","计划与运营管理"],
+    tech:["数据治理专员","项目管理办公室（PMO）","质量体系工程师","供应链计划","合规与信息安全"],
+    net:["数据分析师","数据开发工程师","商业分析（BA）","风控策略分析师","财务分析"]
+  }
+};
+const MKT_NOTE = {
+  soe:"2026 年央国企校招超 20 万岗，重点向硬科技、新能源、数字化转型倾斜；国家电网、航天科技、中国移动等持续扩招技术岗。",
+  tech:"2026 年 AI / 芯片 / 新能源赛道高薪抢人：AI 科学家月薪可达 13 万+，机器人算法、IC 设计、智能驾驶岗位紧缺且薪资上探。",
+  net:"2026 年互联网 AI 岗位同比激增约 12 倍，大模型算法、AI 产品经理、数据 / 增长岗最热；「业务 + AI」复合能力成为新门槛。"
+};
+
+/* ---------- 渲染题目 ---------- */
+function renderQuestions(){
+  const box = document.getElementById("qlist");
+  box.innerHTML = "";
+  QUESTIONS.forEach((item,idx)=>{
+    const block = document.createElement("div");
+    block.className = "q-block";
+    const n = idx+1;
+    block.innerHTML = `
+      <div class="q-tags"><span class="q-cat">${item.t} · ${TYPE_INFO[item.t].name}</span></div>
+      <div class="q-head">
+        <div class="q-num">${n}</div>
+        <div class="q-text">${item.q}</div>
+      </div>
+      <div class="scale">
+        ${[
+          ["非常不符合",1],["不太符合",2],["一般",3],["比较符合",4],["非常符合",5]
+        ].map(([lab,v])=>`
+          <input type="radio" name="q${idx}" id="q${idx}_${v}" value="${v}">
+          <label for="q${idx}_${v}"><span class="dot"></span>${lab}</label>
+        `).join("")}
+      </div>`;
+    box.appendChild(block);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  const total = QUESTIONS.length;
+  let done = 0;
+  QUESTIONS.forEach((_,i)=>{ if(document.querySelector(`input[name="q${i}"]:checked`)) done++; });
+  document.getElementById("pfill").style.width = (done/total*100)+"%";
+  document.getElementById("ptext").textContent = done+" / "+total;
+}
+
+/* ---------- 流程控制 ---------- */
+function startTest(){
+  document.getElementById("cover").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("test").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  renderQuestions();
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener("change",updateProgress));
+}
+function backToCover(){
+  document.getElementById("test").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("cover").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function calcResult(){
+  const total = QUESTIONS.length;
+  const scores = {R:0,I:0,A:0,S:0,E:0,C:0};
+  let answered = 0;
+  QUESTIONS.forEach((item,i)=>{
+    const el = document.querySelector(`input[name="q${i}"]:checked`);
+    if(el){ scores[item.t]+= parseInt(el.value); answered++; }
+  });
+  if(answered < total){
+    document.getElementById("warn").classList.add("show");
+    document.getElementById("warn").scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  document.getElementById("warn").classList.remove("show");
+  showResult(scores);
+}
+
+/* ---------- 结果生成 ---------- */
+function showResult(scores){
+  // 排序（分数降序，同分按 R>I>A>S>E>C 顺序稳定）
+  const ranked = ORDER.slice().sort((a,b)=> scores[b]-scores[a] || ORDER.indexOf(a)-ORDER.indexOf(b));
+  const code = ranked.slice(0,3).join("");
+  const top3 = ranked.slice(0,3);
+
+  // 代码展示
+  const codeRow = document.getElementById("codeRow");
+  codeRow.innerHTML = top3.map((t,i)=>`
+    <div class="code-box ${i===0?'main':''}">
+      <div class="c">${t}</div>
+      <div class="n">${TYPE_INFO[t].name}</div>
+    </div>`).join("");
+
+  // 组合画像
+  const adjs = top3.map(t=>TYPE_INFO[t].adj);
+  const summary = `你的核心兴趣代码为 <b>${code}</b>（${top3.map(t=>TYPE_INFO[t].name).join(" · ")}）。你是一个<b>${adjs[0]}</b>、<b>${adjs[1]}</b>，同时又带着<b>${adjs[2]}</b>底色的人——这意味着你在职业中既看重${TYPE_INFO[top3[0]].name.replace("型","")}的满足，也需要${TYPE_INFO[top3[1]].name.replace("型","")}与${TYPE_INFO[top3[2]].name.replace("型","")}的空间。下面的报告会帮你把这种组合落到具体的岗位与发展方向上。`;
+  document.getElementById("resSummary").innerHTML = summary;
+
+  // 六型得分条
+  const maxScore = 40;
+  const barsBox = document.getElementById("barsBox");
+  barsBox.innerHTML = ORDER.map(t=>{
+    const v = scores[t];
+    const pct = Math.round(v/maxScore*100);
+    const isTop = top3.includes(t);
+    return `<div class="bar-row">
+      <div class="bl"><b>${t}</b> ${TYPE_INFO[t].name}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;${isTop?'':'background:linear-gradient(90deg,#9bb8e8,#bcd0f0)'}"></div></div>
+      <div class="bv">${v}</div>
+    </div>`;
+  }).join("");
+
+  // 主导类型卡片
+  const typeCards = document.getElementById("typeCards");
+  typeCards.innerHTML = top3.map(t=>{
+    const pct = Math.round(scores[t]/maxScore*100);
+    return `<div class="type-card">
+      <div class="tc">${t}</div>
+      <div class="body">
+        <h4>${TYPE_INFO[t].name}（${TYPE_INFO[t].full}）</h4>
+        <div class="pct">兴趣强度 ${pct}%</div>
+        <p>${TYPE_INFO[t].desc}</p>
+      </div>
+    </div>`;
+  }).join("");
+
+  // 岗位推荐（按企业类型聚合 top3 类型）
+  const jobsBox = document.getElementById("jobsBox");
+  const cats = [["soe","央国企","🏛"],["tech","高科技企业","🔬"],["net","互联网企业","💻"]];
+  jobsBox.innerHTML = cats.map(([key,title,ico])=>{
+    const seen = new Set();
+    const list = [];
+    top3.forEach(t=>{
+      (JOBS[t][key]||[]).forEach(job=>{ if(!seen.has(job)){ seen.add(job); list.push(job); } });
+    });
+    const items = list.slice(0,7).map(j=>`<li>${j}</li>`).join("");
+    return `<div class="job-col">
+      <h4><span class="ico">${ico}</span>${title}</h4>
+      <div class="mkt">${MKT_NOTE[key]}</div>
+      <ul>${items}</ul>
+    </div>`;
+  }).join("");
+
+  // 专业发展指导
+  buildGuide(top3, scores);
+
+  document.getElementById("resDisclaimer").innerHTML =
+    "说明：本测评结果为职业探索的参考工具。霍兰德代码反映兴趣偏好，不等于能力或性格的全部；岗位推荐结合了 2026 年企业招聘公开趋势，具体录用仍以个人专业、学历与能力为准。建议将本结果与能力测评、价值观测评结合使用。";
+
+  document.getElementById("test").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- 发展指导（动态 + 市场洞察） ---------- */
+function buildGuide(top3, scores){
+  const devMap = {
+    R:["深耕一项硬技术（电气、智能制造、新能源运维等），并考取相关职业资格证书；","关注央国企与高端制造的「设备研发 / 智能运维」岗，这类岗位稳定且有技术壁垒；","把动手优势延伸到「设备 + 数据」方向，例如工业互联网运维，提升不可替代性。"],
+    I:["保持在某一技术领域的纵深，同时补足工程化与产品化能力，避免「只会研究、落地困难」；","关注 AI / 芯片 / 新能源研发岗，硕博学历在核心技术岗更具优势；","主动把研究成果讲给非技术同事听，锻炼技术转化的表达力。"],
+    A:["把创意落到具体媒介（设计 / 内容 / 产品），用作品集说话，比简历更有说服力；","关注 AIGC、UI/UX、品牌内容方向，这些赛道对「审美 + 工具」复合人才需求旺盛；","在自由表达与交付规范之间找平衡，企业同样看重你能稳定产出。"],
+    S:["强化「专业领域 + 助人」的组合，如行业培训师、用户研究员、客户成功；","关注企业培训、用户研究、AI 产品（用户侧）等与人强相关的岗位；","补一点数据意识，能用用户反馈数据支撑决策，会让你从「热心」升级为「专业」。"],
+    E:["锻炼从 0 到 1 的推进力与商业判断，尽早积累资源与人脉；","关注项目管理、商业化、BD、增长岗，这些岗位直接对结果负责、天花板高；","学会用数据讲清 ROI，企业型的人最怕「只会冲、算不清账」。"],
+    C:["把严谨转化为「数据 / 流程 / 合规」专长，并熟练使用 SQL、BI 等数据工具；","关注数据分析、数据治理、风控合规岗，这些在央国企与金融领域极稳定；","学习用 AI 工具提效，把重复劳动交给工具，自己转向规则设计与质量把控。"]
+  };
+  const box = document.getElementById("guideBox");
+  let html = "";
+
+  // 1. 基于代码的成长建议
+  html += `<div class="guide-card">
+    <h4>① 给你的成长建议（基于 ${top3.join("")} 代码）</h4>
+    <ul>${top3.map(t=>devMap[t].map(d=>`<li><span class="hl">${TYPE_INFO[t].name}</span>：${d}</li>`).join("")).join("")}</ul>
+  </div>`;
+
+  // 2. 市场洞察
+  html += `<div class="guide-card">
+    <h4>② 2026 就业市场关键信号</h4>
+    <ul>
+      <li><span class="hl">AI 能力成为通用门槛</span>：95% 以上的新经济人才已在用 AI 工具，产品、运营、法务、财务等岗位也把「AI 深度使用」写入要求。不会用 AI，正在从「减分项」变成「硬伤」。</li>
+      <li><span class="hl">复合型人才最稀缺</span>：企业抢的不是单一专业背景，而是「行业经验 + 业务理解 + AI 能力」能结合的人。你的兴趣组合，恰好是成为复合人才的起点。</li>
+      <li><span class="hl">三条主线最稳</span>：央国企重硬科技 / 新能源 / 数字化；高科技重 AI / 芯片 / 新能源；互联网重「AI + 业务」。选赛道时优先看这三类增量方向。</li>
+    </ul>
+  </div>`;
+
+  // 3. 下一步行动清单
+  html += `<div class="guide-card">
+    <h4>③ 接下来可以做的 4 件事</h4>
+    <ul>
+      <li>用一周时间，<b>访谈 2–3 位</b>从事推荐岗位的人，验证兴趣与现实的差距。</li>
+      <li>围绕你的代码，<b>选一个入门证书或项目</b>（如数据分析、PMP、AI 工具实践），把兴趣变成可展示的能力。</li>
+      <li>在招聘平台搜你代码对应的岗位，<b>收藏 10 个 JD</b>，圈出高频要求，倒推学习清单。</li>
+      <li>把本结果同步给你的上级或职业导师，<b>结合组织实际岗位</b>做一轮校准，比单看测评更有用。</li>
+    </ul>
+  </div>`;
+
+  box.innerHTML = html;
+}
+</script>
+</body>
+</html>
